@@ -12,27 +12,28 @@ interface GuideModalProps {
 export default function GuideModal({ isOpen, onClose, onOpenStore, isUnlocked }: GuideModalProps) {
   const [activeTab, setActiveTab] = useState<"guide" | "services">("guide");
 
-  if (!isOpen) return null;
-
   return (
     <AnimatePresence>
-      <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/90 backdrop-blur-md">
-        {/* Backdrop Dismiss */}
+      {isOpen && (
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          className="absolute inset-0"
-          onClick={onClose}
-        />
-
-        {/* Modal Window */}
-        <motion.div
-          initial={{ scale: 0.9, opacity: 0, y: 30 }}
-          animate={{ scale: 1, opacity: 1, y: 0 }}
-          exit={{ scale: 0.95, opacity: 0, y: 20 }}
-          className="relative w-full max-w-2xl bg-slate-900 border border-slate-800 rounded-3xl shadow-2xl overflow-hidden z-10 max-h-[90vh] flex flex-col"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/90 backdrop-blur-md"
         >
+          {/* Backdrop Dismiss */}
+          <div
+            className="absolute inset-0 cursor-pointer"
+            onClick={onClose}
+          />
+
+          {/* Modal Window */}
+          <motion.div
+            initial={{ scale: 0.9, opacity: 0, y: 30 }}
+            animate={{ scale: 1, opacity: 1, y: 0 }}
+            exit={{ scale: 0.95, opacity: 0, y: 20 }}
+            className="relative w-full max-w-2xl bg-slate-900 border border-slate-800 rounded-3xl shadow-2xl overflow-hidden z-10 max-h-[90vh] flex flex-col"
+          >
           {/* Top Decorative Border */}
           <div className="h-1.5 bg-gradient-to-r from-emerald-400 via-indigo-500 to-rose-500 shrink-0" />
 
@@ -287,7 +288,8 @@ export default function GuideModal({ isOpen, onClose, onOpenStore, isUnlocked }:
             <span>PROCESO SANDBOX SEGURO</span>
           </div>
         </motion.div>
-      </div>
+      </motion.div>
+      )}
     </AnimatePresence>
   );
 }
