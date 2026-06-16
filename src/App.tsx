@@ -4,6 +4,7 @@ import WelcomeScreen from "./components/WelcomeScreen";
 import QuizScreen from "./components/QuizScreen";
 import ResultsScreen from "./components/ResultsScreen";
 import PaywallModal from "./components/PaywallModal";
+import GuideModal from "./components/GuideModal";
 
 export default function App() {
   // Screens: 'welcome' | 'quiz' | 'results'
@@ -14,6 +15,7 @@ export default function App() {
   // Premium simulation state persisted in localStorage
   const [isUnlocked, setIsUnlocked] = useState(false);
   const [isStoreOpen, setIsStoreOpen] = useState(false);
+  const [isGuideOpen, setIsGuideOpen] = useState(false);
 
   useEffect(() => {
     // 1. Detectar si el usuario viene redireccionado desde Payhip tras un pago exitoso
@@ -91,6 +93,7 @@ export default function App() {
         <WelcomeScreen
           onStart={handleStartQuiz}
           onOpenStore={() => setIsStoreOpen(true)}
+          onOpenGuide={() => setIsGuideOpen(true)}
           isUnlocked={isUnlocked}
         />
       )}
@@ -122,6 +125,16 @@ export default function App() {
         isOpen={isStoreOpen}
         onClose={() => setIsStoreOpen(false)}
         onPaymentSuccess={handlePaymentSuccess}
+      />
+
+      <GuideModal
+        isOpen={isGuideOpen}
+        onClose={() => setIsGuideOpen(false)}
+        onOpenStore={() => {
+          setIsGuideOpen(false);
+          setIsStoreOpen(true);
+        }}
+        isUnlocked={isUnlocked}
       />
     </div>
   );
