@@ -50,8 +50,6 @@ export default function PaywallModal({ isOpen, onClose, onPaymentSuccess }: Payw
     return () => clearInterval(interval);
   }, [isProcessing]);
 
-  if (!isOpen) return null;
-
   const handlePay = (e: React.FormEvent) => {
     e.preventDefault();
     setIsProcessing(true);
@@ -65,23 +63,26 @@ export default function PaywallModal({ isOpen, onClose, onPaymentSuccess }: Payw
 
   return (
     <AnimatePresence>
-      <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-md">
-        {/* Overlay dismiss */}
+      {isOpen && (
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          className="absolute inset-0"
-          onClick={onClose}
-        />
-
-        {/* Modal Panel */}
-        <motion.div
-          initial={{ scale: 0.9, opacity: 0, y: 30 }}
-          animate={{ scale: 1, opacity: 1, y: 0 }}
-          exit={{ scale: 0.95, opacity: 0, y: 20 }}
-          className="relative w-full max-w-lg bg-slate-900 border border-slate-800 rounded-3xl shadow-2xl overflow-hidden z-10"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-md"
         >
+          {/* Overlay dismiss */}
+          <div
+            className="absolute inset-0 cursor-pointer"
+            onClick={onClose}
+          />
+
+          {/* Modal Panel */}
+          <motion.div
+            initial={{ scale: 0.9, opacity: 0, y: 30 }}
+            animate={{ scale: 1, opacity: 1, y: 0 }}
+            exit={{ scale: 0.95, opacity: 0, y: 20 }}
+            className="relative w-full max-w-lg bg-slate-900 border border-slate-800 rounded-3xl shadow-2xl overflow-hidden z-10"
+          >
           {/* Top Banner Accent */}
           <div className="h-2 bg-gradient-to-r from-emerald-400 via-indigo-500 to-rose-500" />
 
@@ -332,7 +333,8 @@ export default function PaywallModal({ isOpen, onClose, onPaymentSuccess }: Payw
             </div>
           )}
         </motion.div>
-      </div>
+      </motion.div>
+      )}
     </AnimatePresence>
   );
 }
