@@ -1,0 +1,6 @@
+{
+  "name": "VoteMate",
+  "description": "Una aplicación interactiva de clase mundial que te ayuda a descubrir qué partido se alinea con tus ideales mediante un cuestionario amigable de 20 dilemas cotidianos, mostrando fuentes de votación reales y generando un perfil político personalizado con Inteligencia Artificial.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
