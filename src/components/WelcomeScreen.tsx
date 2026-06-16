@@ -127,7 +127,7 @@ export default function WelcomeScreen({ onStart, onOpenStore, isUnlocked }: Welc
               onClick={onOpenStore}
               className="w-full sm:w-auto px-6 py-4 bg-slate-900 border border-slate-800 hover:bg-slate-850 text-slate-200 font-display font-semibold rounded-2xl transition-all"
             >
-              Conseguir Premium completo ($2.99)
+              Servicio básico $2.99
             </button>
           )}
         </motion.div>
