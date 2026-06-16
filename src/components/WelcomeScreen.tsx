@@ -1,14 +1,15 @@
 import { motion } from "motion/react";
-import { Vote, Sparkles, Smartphone, CheckCircle, Flame, ShieldCheck, Newspaper } from "lucide-react";
+import { Vote, Sparkles, Smartphone, CheckCircle, Flame, ShieldCheck, Newspaper, BookOpen } from "lucide-react";
 import { PARTIES } from "../data/dilemmas";
 
 interface WelcomeScreenProps {
   onStart: () => void;
   onOpenStore: () => void;
+  onOpenGuide: () => void;
   isUnlocked: boolean;
 }
 
-export default function WelcomeScreen({ onStart, onOpenStore, isUnlocked }: WelcomeScreenProps) {
+export default function WelcomeScreen({ onStart, onOpenStore, onOpenGuide, isUnlocked }: WelcomeScreenProps) {
   return (
     <div className="relative min-h-screen flex flex-col items-center justify-between overflow-hidden bg-slate-950 text-slate-100 px-4 py-8">
       {/* Background Ambience Glooms */}
@@ -26,13 +27,23 @@ export default function WelcomeScreen({ onStart, onOpenStore, isUnlocked }: Welc
           </span>
         </div>
         
-        <button
-          onClick={onOpenStore}
-          className="flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs font-semibold tracking-wide transition-all bg-white text-slate-950 hover:bg-slate-100 shadow-md shadow-white/5 active:scale-95"
-        >
-          <Sparkles className="w-3.5 h-3.5 text-indigo-500 fill-indigo-500" />
-          Activa el Registro Premium $5,00
-        </button>
+        <div className="flex items-center gap-2.5">
+          <button
+            onClick={onOpenGuide}
+            className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all bg-slate-900 border border-slate-800 text-slate-300 hover:text-white hover:bg-slate-850"
+          >
+            <BookOpen className="w-3.5 h-3.5 text-emerald-400 animate-pulse" />
+            Guía de Uso
+          </button>
+
+          <button
+            onClick={onOpenStore}
+            className="flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs font-semibold tracking-wide transition-all bg-white text-slate-950 hover:bg-slate-100 shadow-md shadow-white/5 active:scale-95"
+          >
+            <Sparkles className="w-3.5 h-3.5 text-indigo-500 fill-indigo-500" />
+            Activa el Registro Premium $5,00
+          </button>
+        </div>
       </header>
 
       {/* Main Hero Panel */}
@@ -113,7 +124,7 @@ export default function WelcomeScreen({ onStart, onOpenStore, isUnlocked }: Welc
           initial={{ opacity: 0, y: 15 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.4 }}
-          className="mt-12 flex flex-col sm:flex-row items-center gap-4"
+          className="mt-12 flex flex-col sm:flex-row items-center justify-center gap-4 w-full"
         >
           <button
             onClick={onStart}
@@ -130,6 +141,14 @@ export default function WelcomeScreen({ onStart, onOpenStore, isUnlocked }: Welc
               Servicio básico $2.99
             </button>
           )}
+
+          <button
+            onClick={onOpenGuide}
+            className="w-full sm:w-auto px-6 py-4 bg-slate-900/60 border border-slate-800 hover:bg-slate-850 text-slate-300 hover:text-white font-display font-semibold rounded-2xl transition-all flex items-center justify-center gap-2"
+          >
+            <BookOpen className="w-4 h-4 text-emerald-400" />
+            Guía de Uso & Servicios
+          </button>
         </motion.div>
 
         {/* Supported entities rolling list of mock logos */}
